@@ -3,7 +3,7 @@ use plugin_trait::*;
 use serde_json::json;
 use std::os::raw::c_char;
 
-#[no_mangle] pub extern "C" fn zos_plugin_name() -> *mut c_char { to_c("PLUGIN_NAME") }
+#[no_mangle] pub extern "C" fn zos_plugin_name() -> *mut c_char { to_c("vaporetto") }
 #[no_mangle] pub extern "C" fn zos_plugin_version() -> *mut c_char { to_c("0.2.0") }
 #[no_mangle] pub extern "C" fn zos_plugin_commands() -> *mut c_char { to_c("status,run,info") }
 
@@ -18,13 +18,13 @@ use std::os::raw::c_char;
         "hecke" => json!({"T_p": n, "eigenvalue": (n*n+1) % 196883}),
         _ => json!({"error": cmd}),
     };
-    let shard = DA51Shard::from_result("PLUGIN_NAME", cmd, &result);
+    let shard = DA51Shard::from_result("vaporetto", cmd, &result);
     to_c(&serde_json::to_string(&json!({"result": result, "shard": shard})).unwrap())
 }
 
 #[no_mangle] pub extern "C" fn zos_plugin_render() -> *mut c_char {
     let gui = vec![
-        GuiComponent::Heading { level: 2, text: "🔌 PLUGIN_NAME".into() },
+        GuiComponent::Heading { level: 2, text: "🔌 vaporetto".into() },
         GuiComponent::KeyValue { pairs: vec![("Crown".into(), "47×59×71=196883".into())] },
         GuiComponent::Button { label: "Orbifold".into(), command: "orbifold".into() },
     ];
